@@ -14,12 +14,17 @@ Reproducible engineering verification benchmarks, mathematical derivations, and 
 
 | Brief | Topic | Governing Formulations | Live App Verification | Links |
 | :---: | :--- | :--- | :--- | :--- |
+| **03** | **Why a 200 m Cooling Tower Beat Ultra-Supercritical Steam: Niederaussem BoA** | `IAPWS-IF97`, `ISO 10628-2`, `HEI 2629`, `ASME PTC 23`, `ASHRAE RP-1485` | `Mode F` `47.46%–52.07%` (`0.0000%` closure), `ΣUA −14.3%`, `67` checks, max `Δ = 0.1035%` | [GitHub Brief](./briefs/03-niederaussem-boa-cold-end/) · [Web Article](https://flinkelabstechnologies.github.io/articles/niederaussem-boa-cold-end-vs-usc/) |
 | **02** | **Same Boiler, 56 MW Missing: Dry vs. Wet Cooling at Majuba Power Station** | `IAPWS-IF97`, `HEI 2629`, `ASME PTC 23`, `ASHRAE RP-1485` | `465.667 / 421.536 MW` LP turbine, `TTD = 2.760 K`, `1,106 t/h` evap, max `Δ = 0.129%` | [GitHub Brief](./briefs/02-majuba-dry-vs-wet-cooling/) · [Web Article](https://flinkelabstechnologies.github.io/articles/majuba-dry-vs-wet-cooling-benchmark/) |
-| **01** | **Why Constant Dry-Steam Efficiency Overestimates Wet-Stage Steam Turbine Output** | `IAPWS-IF97`, `ASME PTC 6A`, Baumann (1921) | `11.083 MWₑ`, `η_ov = 82.525%`, `x₂ = 0.8717`, CoolProp `Δ < 0.002%` | [GitHub Brief](./briefs/01-wet-steam-turbine-baumann/) · [Web Article](https://flinkelabstechnologies.github.io/articles/wet-steam-turbine-baumann-benchmark/) |
+| **01** | **Why Constant Dry-Steam Efficiency Overestimates Wet-Stage Steam Turbine Output** | `IAPWS-IF97`, `ASME PTC 6A`, Baumann (1921) | `11.083 MWₑ`, `η_ov = 82.525%`, `x₂ = 0.8717`, `Δ < 0.002%` | [GitHub Brief](./briefs/01-wet-steam-turbine-baumann/) · [Web Article](https://flinkelabstechnologies.github.io/articles/wet-steam-turbine-baumann-benchmark/) |
 
 ---
 
 ## Core Governing Formulations Preview
+
+**Brief 03 — Equivalent Carnot Ratio & LP Exhaust Leaving Loss (`MOD-03 Mode F` / `MOD-01`):**
+
+$$\eta_{\text{Carnot}} = 1 - \frac{T_c}{\bar{T}_{\text{in}}}, \qquad \Delta h_{\text{leave}} = \frac{c_{\text{ax}}^2}{2} = \frac{1}{2}\left(\frac{\dot{m}\, v_2}{A_{\text{ann}}}\right)^2$$
 
 **Brief 02 — ASME PTC 23 Cooling-Tower Merkel Number (4-Point Chebyshev):**
 
