@@ -14,17 +14,20 @@ Reproducible engineering verification benchmarks, mathematical derivations, and 
 
 | Brief | Topic | Governing Formulations | Live App Verification | Links |
 | :---: | :--- | :--- | :--- | :--- |
+| **02** | **Same Boiler, 56 MW Missing: Dry vs. Wet Cooling at Majuba Power Station** | `IAPWS-IF97`, `HEI 2629`, `ASME PTC 23`, `ASHRAE RP-1485` | `465.667 / 421.536 MW` LP turbine, `TTD = 2.760 K`, `1,106 t/h` evap, max `Δ = 0.129%` | [GitHub Brief](./briefs/02-majuba-dry-vs-wet-cooling/) · [Web Article](https://flinkelabstechnologies.github.io/articles/majuba-dry-vs-wet-cooling-benchmark/) |
 | **01** | **Why Constant Dry-Steam Efficiency Overestimates Wet-Stage Steam Turbine Output** | `IAPWS-IF97`, `ASME PTC 6A`, Baumann (1921) | `11.083 MWₑ`, `η_ov = 82.525%`, `x₂ = 0.8717`, CoolProp `Δ < 0.002%` | [GitHub Brief](./briefs/01-wet-steam-turbine-baumann/) · [Web Article](https://flinkelabstechnologies.github.io/articles/wet-steam-turbine-baumann-benchmark/) |
 
 ---
 
-## Core Governing Formulation Preview (Brief 01)
+## Core Governing Formulations Preview
 
-Consistent with `ASME PTC 6A`, the empirical Baumann wetness penalty is applied strictly to the wet enthalpy drop below the saturated vapour locus ($x = 1.0$):
+**Brief 02 — ASME PTC 23 Cooling-Tower Merkel Number (4-Point Chebyshev):**
+
+$$\frac{KaV}{L} = \frac{\Delta h_w}{4} \sum_{\xi \in \{0.1, 0.4, 0.6, 0.9\}} \frac{1}{h_{\text{sat}}(T_{w,\xi}) - h_{a,\xi}}$$
+
+**Brief 01 — ASME PTC 6A Wet-Region-Only Baumann Rule ($x \le 1.0$):**
 
 $$\eta_{\text{wet}} = \eta_{\text{dry}} \left[ 1 - \alpha \left( 1 - \bar{x} \right) \right], \qquad \bar{x} = \frac{1 + x_2}{2}$$
-
-$$h_2 = h_{\text{g}}(p_{\text{cross}}) - \eta_{\text{wet}} \, \Delta h_{\text{is,wet}}, \qquad \eta_{\text{ov}} = \frac{h_1 - h_2}{\Delta h_{\text{is}}}$$
 
 ---
 
@@ -40,4 +43,4 @@ $$h_2 = h_{\text{g}}(p_{\text{cross}}) - \eta_{\text{wet}} \, \Delta h_{\text{is
 
 ---
 
-© 2026 Flinke Labs Technologies. Analytical support only — see [NOTICE.md](./NOTICE.md).
+© 2027 Flinke Labs Technologies. Analytical support only — see [NOTICE.md](./NOTICE.md).
